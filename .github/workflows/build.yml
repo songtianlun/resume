@@ -55,17 +55,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download compiled PDF
-        uses: actions/download-artifact@v8
-        with:
-          name: resume-pdf
-          path: dist
-
       - name: Checkout repository (for rolling tag update)
         if: "!startsWith(github.ref, 'refs/tags/v')"
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
+
+      - name: Download compiled PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: resume-pdf
+          path: dist
 
       - name: Update rolling latest tag
         if: "!startsWith(github.ref, 'refs/tags/v')"
