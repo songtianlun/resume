@@ -7,7 +7,6 @@
 ## 📥 下载最新版本
 
 - **直接下载 PDF**：[resume.pdf](https://github.com/songtianlun/resume/releases/latest/download/resume.pdf)
-- **历史版本归档**：[GitHub Releases](https://github.com/songtianlun/resume/releases)
 
 ## 📁 目录结构
 
@@ -75,8 +74,7 @@ make clean
 
 ## ⚙️ CI/CD 工作流
 
-- **推送到 `main` 分支 / 手动触发**：自动使用 XeLaTeX 编译 `src/resume.tex`，上传构建产物，并更新滚动发布 `latest` Release 中的 `resume.pdf`。
-- **推送 `v*` 标签（如 `v2026.12`）**：自动构建并创建对应的归档版本 Release。
+- **推送到 `main` 分支 / 手动触发**：自动使用 XeLaTeX 编译 `src/resume.tex`，并直接覆盖更新 `latest` Release 中的 `resume.pdf`。
 - **提交 Pull Request**：自动执行编译校验并上传预览 Artifact，不修改 Release。
 
 ## 📄 模板来源

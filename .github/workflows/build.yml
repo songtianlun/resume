@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-    tags:
-      - 'v*'
   pull_request:
     branches:
       - main
@@ -48,15 +46,14 @@ jobs:
           retention-days: 30
 
   release:
-    name: Publish PDF Release
+    name: Publish Latest PDF
     needs: build
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Checkout repository (for rolling tag update)
-        if: "!startsWith(github.ref, 'refs/tags/v')"
+      - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
@@ -67,14 +64,12 @@ jobs:
           name: resume-pdf
           path: dist
 
-      - name: Update rolling latest tag
-        if: "!startsWith(github.ref, 'refs/tags/v')"
+      - name: Update latest tag
         run: |
           git tag -f latest "${{ github.sha }}"
           git push -f origin refs/tags/latest
 
-      - name: Update rolling latest release
-        if: "!startsWith(github.ref, 'refs/tags/v')"
+      - name: Update latest release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
@@ -86,15 +81,4 @@ jobs:
             Automatically built from commit `${{ github.sha }}`.
 
             - Direct download: [`resume.pdf`](https://github.com/${{ github.repository }}/releases/latest/download/resume.pdf)
-          files: dist/resume.pdf
-
-      - name: Publish versioned release
-        if: "startsWith(github.ref, 'refs/tags/v')"
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
-          make_latest: false
-          overwrite_files: true
-          fail_on_unmatched_files: true
           files: dist/resume.pdf
