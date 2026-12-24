@@ -28,10 +28,10 @@
 
 \RequirePackage[
 	a4paper,
-	left=0.7in,
-	right=0.7in,
-	top=0.50in,
-	bottom=0.5in,
+	left=0.6in,
+	right=0.6in,
+	top=0.42in,
+	bottom=0.42in,
 	nohead
 ]{geometry}
 
@@ -39,8 +39,8 @@
 \RequirePackage{enumitem}
 \setlist{noitemsep} % removes spacing from items but leaves space around the whole list
 %\setlist{nosep} % removes all vertical spacing within and around the list
-\setlist[itemize]{topsep=0.25em, leftmargin=1.5pc}
-\setlist[enumerate]{topsep=0.25em, leftmargin=1.5pc}
+\setlist[itemize]{topsep=0.2em, leftmargin=1.4pc}
+\setlist[enumerate]{topsep=0.2em, leftmargin=1.4pc}
 \RequirePackage[super]{nth}
 
 \titleformat{\section}         % Customise the \section command 
@@ -49,13 +49,13 @@
   {}{0em}                      % Can be used to give a prefix to all sections, like 'Section ...'
   {}                           % Can be used to insert code before the heading
   [\titlerule]                 % Inserts a horizontal line after the heading
-\titlespacing*{\section}{0cm}{*1}{*1}
+\titlespacing*{\section}{0cm}{0.6em}{0.35em}
 
 \titleformat{\subsection}
   {\large\raggedright}
   {}{0em}
   {}
-\titlespacing*{\subsection}{0cm}{*1}{*0.5}
+\titlespacing*{\subsection}{0cm}{0.4em}{0.2em}
 
 \newcommand{\datedsection}[2]{%
   \section[#1]{#1 \hfill #2}%
@@ -69,14 +69,14 @@
 
 \newcommand{\name}[1]{
   \centerline{\Huge\scshape{#1}} 
-  \vspace{1.2ex}
+  \vspace{0.8ex}
 }
 \newcommand{\contactInfo}[2]{
-  \centerline{\sffamily\large{\ 手机：{#1} \textperiodcentered\ \ 邮箱：\href{mailto:#2}{#2}}} 
-  \vspace{1.2ex}
+  \centerline{\sffamily\normalsize{\ 手机：{#1} \textperiodcentered\ \ 邮箱：\href{mailto:#2}{#2}}} 
+  \vspace{0.6ex}
 }
 \newcommand{\otherInfo}[4]{
-  \centerline{\sffamily\large{\ {#1}}
+  \centerline{\sffamily\normalsize{\ {#1}}
     \ifthenelse{\isempty{#2}}%
       { } % if {#2} is empty
       {\textperiodcentered\ \ {#2} } % homepage, no space before \text...
@@ -87,7 +87,7 @@
       { } % if {#3} is empty
       {\textperiodcentered\ \ {#4} }
   }
-  \vspace{0.7ex}
+  \vspace{0.5ex}
 }
 
 \newcommand{\yourphoto}[1]{
