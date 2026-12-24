@@ -1,0 +1,100 @@
+name: Build Resume
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile PDF (XeLaTeX)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Compile LaTeX with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: resume.tex
+          working_directory: src
+          latexmk_use_xelatex: true
+
+      - name: Prepare PDF artifact
+        run: |
+          mkdir -p dist
+          cp src/resume.pdf dist/resume.pdf
+          test -s dist/resume.pdf
+          ls -lh dist/resume.pdf
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: resume-pdf
+          path: dist/resume.pdf
+          retention-days: 30
+
+  release:
+    name: Publish PDF Release
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download compiled PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: resume-pdf
+          path: dist
+
+      - name: Checkout repository (for rolling tag update)
+        if: "!startsWith(github.ref, 'refs/tags/v')"
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Update rolling latest tag
+        if: "!startsWith(github.ref, 'refs/tags/v')"
+        run: |
+          git tag -f latest "${{ github.sha }}"
+          git push -f origin refs/tags/latest
+
+      - name: Update rolling latest release
+        if: "!startsWith(github.ref, 'refs/tags/v')"
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Latest Resume
+          make_latest: true
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          body: |
+            Automatically built from commit `${{ github.sha }}`.
+
+            - Direct download: [`resume.pdf`](https://github.com/${{ github.repository }}/releases/latest/download/resume.pdf)
+          files: dist/resume.pdf
+
+      - name: Publish versioned release
+        if: "startsWith(github.ref, 'refs/tags/v')"
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: dist/resume.pdf

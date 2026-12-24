@@ -1,0 +1,141 @@
+\documentclass{resume}
+\usepackage{zh_CN-Adobefonts_external} 
+\usepackage{linespacing_fix}
+\usepackage{cite}
+\usepackage{hyperref}
+\begin{document}
+\pagenumbering{gobble}
+
+
+
+%***"%"后面的所有内容是注释而非代码，不会输出到最后的PDF中
+%***使用本模板，只需要参照输出的PDF，在本文档的相应位置做简单替换即可
+%***修改之后，输出更新后的PDF，只需要点击Overleaf中的“Recompile”按钮即可
+%**********************************姓名********************************************
+\name{宋天伦}
+%**********************************联系信息****************************************
+%第一个括号里写手机号，第二个写邮箱
+\contactInfo{(+86) 133-1877-2901}{tianlun.song@foxmail.com}
+%**********************************其他信息****************************************
+%在大括号内填写其他信息，最多填写4个，但是如果选择不填信息，
+%那么大括号必须空着不写，而不能删除大括号。
+%\otherInfo后面的四个大括号里的所有信息都会在一行输出
+%如果想要写两行，那就用两次这个指令（\otherInfo{}{}{}{}）即可
+\otherInfo{29岁}{男}{中共党员}{在职}
+\otherInfo{广州}{AI研发工程师}{20 - 25k}{}
+%*********************************照片**********************************************
+%照片需要放到images文件夹下，名字必须是you.jpg，如果不需要照片可以不添加此行命令
+%0.15的意思是，照片的宽度是页面宽度的0.15倍，调整大小，避免遮挡文字
+%\yourphoto{0.15}
+%**********************************正文**********************************************
+
+
+%***大标题，下面有横线做分割
+%***一般的标题有：教育背景，实习（项目）经历，工作经历，自我评价，求职意向，等等
+
+\section{职业经历}
+
+\datedsubsection{\textbf{广州广电五舟科技股份有限公司}，云计算工程师}{2022.03 - 至今}
+\begin{itemize}[parsep=0.5ex]
+  \item (\textit{Perl})负责 \textbf{超融合}\  项目集群管理、虚拟化管理、虚拟化网络等模块，主导国产化适配; 
+\end{itemize}
+
+\datedsubsection{\textbf{河南信大网御科技有限公司}，研发工程师(C)}{2020.06 - 2022.03}
+\begin{itemize}[parsep=0.5ex]
+  \item (\textit{C/C++})负责拟态 \textbf{交换机}\  项目中裁决、输入代理等核心模块的开发、维护及优化工作; 
+  \item (\textit{Python, Perl})参与 \textbf{超融合}虚拟化平台项目从0到1开发工作，负责虚拟机配置功能开发、项目框架搭建及优化、虚拟化组件国产化适配、项目规范化等工作; 
+  \item (\textit{Golang})在容器\textbf{国产化}适配中完成了申威平台 Docker 编译安装、基础镜像 \textbf{rootfs} 制作及业务移植; 
+  %\item 负责的开发、测试、维护等工作均留存完整文档，有效降低了后期沟通成本;
+  %\item 快速学习并完成 AWorks 单片机环境下输入代理维护及开发工作，及时补齐了人员调动带来的缺口;
+  %\item 较好地完成了交换机组、超融合组的开发及项目任务，组员和领导均较为认可。
+\end{itemize}
+
+\section{专业技能}
+
+\begin{itemize}[parsep=0.5ex]
+    %\item 熟悉 \textbf{Linux} 环境及 \textbf{C/C++} 开发语言，追求规范编程;熟悉 \textbf{git}、\textbf{Vim}、\textbf{gdb}、tcpdump 等常用工具;
+    %\item 熟悉 \textbf{Python} 语言，熟悉 flask 等框架，熟悉常见编程规范;
+    %\item 基本熟悉 \textbf{Golang} 语言，熟悉常用语法，熟悉 Gin 等 Web 框架;
+    %\item 了解 \textbf{React} 前端框架，做过简单项目;
+    %\item 了解 Android 平台 Java 开发，大学期间设计实现过完整 APP 客户端;
+    %\item 了解 MySQL, MongoDB, SQLite 等常见数据库，了解 NOSQL;
+    %\item 关注 Docker, K8s 等微服务相关技术;热爱开源，关注开源社区和新技术动向，求知欲强，代码洁癖。
+    \item 熟悉 \textbf{AI Infra} 技术体系，具备基于 \textbf{Kubernetes} 的 AI/HPC 算力平台架构设计与交付经验;
+    \item 熟悉 \textbf{大模型推理部署}，了解 \textbf{vLLM}、llama.cpp 等推理引擎，有昇腾 NPU 推理负载部署实践，关注 GPU/NPU 异构调度与推理服务化;
+    %\item 熟悉云原生扩展机制，理解 \textbf{Operator/CRD}、\textbf{Cluster API}，具备 K8s 发行版构建、离线交付与定制适配经验;熟悉 \textbf{Docker}、containerd、镜像仓库及 k3s/etcd 集群运维;
+    \item 熟悉 \textbf{AI Native} 应用开发，了解 \textbf{RAG}、\textbf{Agent}、Function Calling、MCP 等技术，熟悉主流大模型 API 接入、结构化输出与流式交互;
+    \item 具备\textbf{全栈开发}能力:后端熟悉 \textbf{Golang}(Gin)、\textbf{Python}(Flask/FastAPI);前端了解 \textbf{React}、Next.js、Tailwind;
+    %\item 具备众多基于 \textbf{Cloudflare} Workers/D1/R2 的 Serverless 全栈项目开发与上线经验;
+    \item 熟悉 \textbf{Linux} 环境及 C/C++，熟悉 git、Vim、gdb、tcpdump 等工具;了解 \textbf{PostgreSQL}、MySQL、SQLite、MongoDB 等数据库及向量检索;
+    \item 热爱开源，参与 openFuyao 社区共测并提交 issue 与 PR;独立开发并运营多个网站产品，深度使用 Claude Code、Cursor 等 AI 编程工具，关注 AI 基础设施与应用前沿动向。
+\end{itemize}
+
+\section{教育背景}
+
+\datedsubsection{\textbf{河南工业大学}，\textit{学士}}{2016.09 - 2020.06}
+\begin{itemize} [parsep=1ex]
+  \item \textbf{信息科学与工程学院}：空间信息与数字技术
+\end{itemize}
+
+\section{证书}
+
+\begin{itemize}[parsep=0.5ex]
+    \item \textbf{华为职业认证}: HCIE-Computing(华为认证计算专家)
+    \item \textbf{计算机技术与软件专业技术资格}: 中级(系统集成项目管理工程师)
+    \item \textbf{职业技能等级证书}: 三级/高工(人工智能训练师)
+    \item \textbf{语言}: 英语(CET-4)
+    %\item \textbf{阿里云技能认证}: ACA云计算助理工程师认证(证书编号 \href{https://edu.aliyun.com/clouder/Certificate/search?type=1&num=ACA01201200208335L}{ACA01201200208335L})
+\end{itemize}
+
+\section{荣誉奖项}
+
+\begin{itemize}[parsep=0.5ex]
+    \item \datedsubsection{广州数字科技集团优秀共产党员}{2026.07}
+    \item \datedsubsection{鲲鹏\&昇腾开源社区贡献奖-杰出贡献者（KADC2026）\href{https://mp.weixin.qq.com/s/Wphd2iPKVMFw1Np5OlhaQA}{Link}}{2026.06}
+    \item \datedsubsection{openFuyao 年度突出贡献者 \href{https://mp.weixin.qq.com/s/n7qkz3bmyh1qHeoITcWisA}{Link}}{2026.01}
+    \item \datedsubsection{广东省信息技术应用创新产业联盟创新大赛暨鲲鹏应用创新大赛-最佳原生创新奖}{2024.11}
+    \item \datedsubsection{广州市“羊城工匠”第九届职业技能竞赛-⽺城⼯匠-鲲鹏应用开发⼯程师-⾦奖}{2023.06}
+    \item \datedsubsection{SuperMap 第十六届全国高校GIS大赛移动开发三等奖}{2018.11}
+    %\item \datedsubsection{河南省首届地图制图与应用专业竞赛专业制图一等奖}{2018.11}
+    %\item \datedsubsection{河工大第三届“创青春”大学生创业大赛公益创业一等奖}{2018.11}
+    %\item \datedsubsection{2017杉树全国领导力训练营“优秀营员”}{2017.07}
+\end{itemize}
+
+% \section{情感经历}
+
+% \datedsubsection{\textbf{鲍小姐}，一夜情}{1930.06}
+% \begin{itemize}[parsep=0.5ex]
+%   \item \textbf{地点}：回国船上
+% \end{itemize}
+
+% \datedsubsection{\textbf{苏文纨}，单恋}{1930.08 - 1931.08}
+% \begin{itemize}[parsep=0.5ex]
+%   \item \textbf{地点}：上海
+%   \item 苏小姐一直钟情于方鸿渐，也错以为方鸿渐对其有意
+%   \item 方鸿渐在月夜下情境所迫，吻了苏小姐，第二日不得不告诉苏小姐自己所爱并非她
+% \end{itemize}
+
+% \datedsubsection{\textbf{唐晓芙}，热恋}{1930.08 - 1931.08}
+% \begin{itemize}[parsep=0.5ex]
+%   \item \textbf{地点}：上海
+%   \item 闲暇之余经常去苏小姐家探望，由此结识了苏小姐的表妹唐晓芙唐小姐
+%   \item 由于苏小姐挑拨，唐小姐也与方鸿渐一刀两断
+% \end{itemize}
+
+% \datedsubsection{\textbf{孙柔嘉}，妻子}{1934.08 -}
+% \begin{itemize}[parsep=0.5ex]
+%   \item \textbf{订婚地点}：三闾大学
+%   \item 方、孙二人在赵辛楣家中遇上苏文纨，神情谈吐间遭到苏小姐的讽刺
+%   \item 二人回到上海，因工作、父母、亲戚妯娌等多方面问题又多次激发矛盾
+% \end{itemize}
+
+\section{其他}
+
+\begin{itemize}[parsep=0.5ex]
+  \item 技术博客: \href{http://www.frytea.com}{frytea.com}
+  \item GitHub: \href{https://github.com/songtianlun}{@songtianlun}
+\end{itemize}
+
+% 我热爱计算机与科技互联网，乐于接受新事物、学习新技术；擅长与人沟通合作，对待工作一丝不苟，喜欢记录、分析、解决问 题，喜欢 GitHub、Stack Overfolw、V2EX 等社区和论坛，乐于学习业内大佬及行业大牛的经验技巧，努力做一个有思想、有追求的技术人，在后端开发及云计算、云原生道路上不断探索。
+
+\end{document}
